@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Mood</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  text-align:center;
+  background: linear-gradient(135deg,#ffd6e8,#fff0f6);
+  overflow:hidden;
+}
+
+h1{
+  margin-top:25px;
+  color:#ff4d88;
+}
+
+img{
+  width:240px;
+  transition: all 0.4s ease;
+}
+
+.buttons{
+  margin-top:20px;
+}
+
+button{
+  margin:12px;
+  padding:18px 32px;
+  border-radius:35px;
+  border:none;
+  background:#ff99cc;
+  cursor:pointer;
+  font-size:18px;
+  transition: all 0.3s ease;
+}
+
+button:hover{
+  transform: scale(1.1);
+}
+
+button:active{
+  transform: scale(1.2);
+  background:#ff4d88;
+  color:white;
+}
+
+#message{
+  margin-top:20px;
+  font-size:18px;
+  color:#cc0066;
+  opacity:0;
+  transition: opacity 0.6s ease;
+  min-height:40px;
+}
+
+.battery{
+  width:220px;
+  height:28px;
+  border:3px solid #ff4d88;
+  border-radius:20px;
+  margin:15px auto;
+  overflow:hidden;
+}
+
+.fill{
+  height:100%;
+  width:0%;
+  background: linear-gradient(90deg,#ff4d88,#ff99cc);
+  transition: width 2s ease;
+}
+
+.float{
+  position:absolute;
+  font-size:24px;
+  animation: floatUp 3s linear forwards;
+}
+
+@keyframes floatUp{
+  0%{ transform:translateY(0); opacity:1; }
+  100%{ transform:translateY(-250px); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Tap Your Mood 💕</h1>
+
+<img src="chibi_normal.png" id="chibi">
+
+<div class="battery">
+  <div class="fill" id="fill"></div>
+</div>
+
+<div class="buttons">
+  <button onclick="happy()">Happy 😊</button>
+  <button onclick="miss()">Miss You 🥺</button>
+  <button onclick="kiss()">Kiss 💋</button>
+</div>
+
+<div id="message"></div>
+
+<div style="margin-top:15px;color:#ff4d88; font-weight:bold;">
+Yours Forever 💖
+</div>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<script>
+
+const chibi = document.getElementById("chibi");
+const message = document.getElementById("message");
+const fill = document.getElementById("fill");
+const music = document.getElementById("music");
+
+document.body.addEventListener("click", function(){
+  music.play().catch(()=>{});
+},{ once:true });
+
+function reset(){
+  message.style.opacity=0;
+  fill.style.width="0%";
+  chibi.style.transform="scale(1)";
+}
+
+function showMessage(text){
+  message.innerText=text;
+  setTimeout(()=>{
+    message.style.opacity=1;
+  },200);
+}
+
+function floatEmoji(emoji){
+  const el=document.createElement("div");
+  el.classList.add("float");
+  el.innerHTML=emoji;
+  el.style.left=Math.random()*window.innerWidth+"px";
+  el.style.top="65%";
+  document.body.appendChild(el);
+  setTimeout(()=>{ el.remove(); },3000);
+}
+
+function happy(){
+  reset();
+  chibi.src="chibi_normal.png";
+  chibi.style.transform="scale(1.1)";
+  showMessage("You are the one who makes me the happiest 💖");
+  fill.style.width="100%";
+}
+
+function miss(){
+  reset();
+  chibi.src="chibi_sad.png";
+  showMessage("I miss you more than words can explain 🥺💕");
+  fill.style.width="70%";
+}
+
+function kiss(){
+  reset();
+  chibi.src="chibi_kiss.png";
+  showMessage("I can't wait to kiss you 😘💗");
+  fill.style.width="100%";
+
+  let floating = setInterval(()=>{
+    floatEmoji("💖");
+    floatEmoji("💋");
+  },300);
+
+  setTimeout(()=>{
+    clearInterval(floating);
+  },2000);
+}
+
+</script>
+
+</body>
+</html>
